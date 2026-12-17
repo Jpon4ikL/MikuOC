@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.idea/
+.venv/
+MikuOC/log
+MikuOC/his_5
+MikuOC/files/
