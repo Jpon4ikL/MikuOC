@@ -162,7 +162,6 @@ def Calc(root):
                 i = round(float(i.evalf()), 4)
                 if i == int(i):
                     i = int(i)
-                kX = ''
                 k += f'{i}; '
         if k.endswith('; '):
             k = k[:-2]
@@ -200,7 +199,7 @@ def Calc(root):
         nonlocal value
         try:
             if value == '67':
-                webbrowser.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ&pp=ygUM0YDQuNC60YDQvtC70Ls%3D')
+                webbrowser.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ&pp=ygUO0YDQuNC60YDQvtC70Ls%3D')
             if value[-1] in '+-/*^':
                 value = value[:-1]
             if value[-1] == '=':
@@ -209,7 +208,7 @@ def Calc(root):
                 value += ')'
             V = value
             dict = {
-                '−(': 'sqrt(',
+                '√(': 'sqrt(',
                 '!(': 'factorial(',
                 '^': '**',
                 'π': 'pi'
@@ -226,11 +225,11 @@ def Calc(root):
     def key_input(event):
         char = event.char
         keysym = event.keysym
-        if char in '0123456789+-*/^(.).=':
+        if char in '0123456789+-*/^().=':
             click(char)
         elif char == ',':
             click('.')
-        elif char in 'xXххҧ:
+        elif char in 'xXхХ':
             click('X')
         elif char == '!':
             click('!(')
@@ -277,7 +276,7 @@ def Calc(root):
         info_root.transient(root)
         win.update_idletasks()
         x = root.winfo_x() + 100
-        y = root.winfoy() + 150
+        y = root.winfo_y() + 150
         info_root.geometry(f'500x400+{x}+{y}')
         info_root.resizable(width=False, height=False)
         info_root['bg'] = 'grey20'
@@ -306,7 +305,7 @@ def Calc(root):
     bt = [
         ('C', clear, 1, 2, 1, 'red'),
         ('his', his, 6, 0, 2, fg_n),
-        ('〉', delete, 1, 0, 2, 'red'),
+        ('⌫', delete, 1, 0, 2, 'red'),
         ('=', result, 6, 2, 2, 'orange'),
         ('i', info, 1, 3, 1, 'red'),
         ('m', more, 5, 2, 1, 'white')
@@ -318,43 +317,25 @@ def Calc(root):
         ('0', '0', 5, 1, 1, fg_n), ('+', '+', 5, 3, 1, fg), ('.', '.', 5, 0, 1, fg)
     ]
     button_2 = [
-        ('(', '(', 0, 4, 1, fg), (')', ')', 0, 5, 1, fg), ('√����&�	�K
-KK��KB�
-	�I�	�J	�K
-K��K
-	��	�	��	��
-K��K
-	׉�	׉��
-K��KB�
-	����	���	�
-�
-K��K
-	�	�	�	�
-�
-KK��K
-	��[��	��[�	��
-KK��KB�
-	�����	����	��
-KK��K
-	���	��	�
-
-KK��KB�
-	�	�	�	�
-K
-K��K
-	�I�	�I�
-K
-KK��K
-	���	�[��ܛ	�
-
-K��CB�CB�B��܈^�[������[���܈[���B��]ۊ�[�^]^��[X[�]�[�Y]�ZYZY�ZZY��X��ܛ�[�X��X�]�X�X��ܛ�[�XX��B��ܙYܛ�[�X��܋�۝J��ۜ��\ȋLK����K�[YY�H��]�K�ܚY
-���\�����[[�X���X��OH���]ȋ��[[��[�\�[�YS�YOS�CB��܈^�[������[���܈[��]ێ�B��]ۊ�[�^]^��[X[�[[X�H�]�[��X���K�Y]�ZYZY�ZZY��X��ܛ�[�X��B�X�]�X�X��ܛ�[�XX���ܙYܛ�[�X��܋�۝J��ۜ��\ȋLK����K�[YY�H��]�K�ܚY
-���\�����[[�X���X��OH���]ȋ��[[��[�\�[�YS�YOS�CB��܈^�[������[���܈[��]ۗ̎�B���H�]ۊ�[�^]^��[X[�[[X�H�]�[��X���K�Y]�ZYZY�ZZY��X��ܛ�[�X��X�]�X�X��ܛ�[�XX��B��ܙYܛ�[�X��܋�۝J��ۜ��\ȋLK����K�[YY�H��]�CB����ܚY
-���\�����[[�X���X��OH���]ȋ��[[��[�\�[�YS�YOS�CB����ܚYܙ[[ݙJ
-CB��]ۜ˘\[�
-��CB��HX�[
-�[�^I���YNKZY�L��X��ܛ�[�I�ܙ^LL	��ܙYܛ�[�I��]I�CB���ܚY
-���L��[[�L�X��OH���]ȋ��[[��[�M
-CB��[���[�
-	��^O���^W�[�]
-CB
+        ('(', '(', 0, 4, 1, fg), (')', ')', 0, 5, 1, fg), ('√', '√(', 1, 5, 1, fg),
+        ('!', '!(', 1, 4, 1, fg), ('π', 'π', 2, 4, 1, fg), ('^', '^', 3, 4, 1, fg),
+        ('log', 'log(', 6, 4, 1, fg), (',', ',', 6, 5, 1, fg), ('sin', 'sin(', 2, 5, 1, fg),
+        ('cos', 'cos(', 3, 5, 1, fg), ('tg', 'tg(', 4, 5, 1, fg),
+        ('X', 'X', 5, 4, 1, fg), ('=', '=', 5, 5, 1, fg), ('HW', 'Hello World', 4, 4, 1, fg)
+    ]
+
+    for text, val, row, col, span, color in bt:
+        Button(win, text=text, command=val, width=weidth, height=height, background=bg, activebackground=abg,
+               foreground=color, font=("Consolas", 11, "bold"), relief="flat").grid(row=row, column=col, sticky="nsew", columnspan=span, padx=O, pady=O)
+    for text, val, row, col, span, color in button:
+        Button(win, text=text, command=lambda v=val: click(v), width=weidth, height=height, background=bg,
+               activebackground=abg, foreground=color, font=("Consolas", 11, "bold"), relief="flat").grid(row=row, column=col, sticky="nsew", columnspan=span, padx=O, pady=O)
+    for text, val, row, col, span, color in button_2:
+        btn = Button(win, text=text, command=lambda v=val: click(v), width=weidth, height=height, background=bg, activebackground=abg,
+                     foreground=color, font=("Consolas", 11, "bold"), relief="flat")
+        btn.grid(row=row, column=col, sticky="nsew", columnspan=span, padx=O, pady=O)
+        btn.grid_remove()
+        buttons.append(btn)
+    lb = Label(win, text='', width=9, height=3, background='grey10', foreground='white')
+    lb.grid(row=0, column=0, sticky="nsew", columnspan=4)
+    win.bind('<Key>', key_input)

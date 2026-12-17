@@ -4,7 +4,7 @@ def open_window(root):
     window = Toplevel(root)
     window.transient(root)
     window.resizable(False, False)
-    window.title("Р‘Р»РѕРєРЅРѕС‚")
+    window.title("Блокнот")
     window['bg'] = 'grey40'
 
     root.update_idletasks()
@@ -20,10 +20,10 @@ def open_window(root):
         alert = Toplevel(window)
         alert.transient(window)
         alert.resizable(False, False)
-        alert.title('РѕС€РёР±РєР°')
+        alert.title('ошибка')
         alert.geometry(f'300x100+{x+50}+{y+70}')
         alert['bg'] = 'grey40'
-        Label(alert, text='РІРІРµРґРёС‚Рµ РёРјСЏ С„Р°Р№Р»Р° \nРїРµСЂРµРґ РѕС‚РєСЂС‹С‚РёРµРј РёР»Рё СЃРѕС…СЂР°РЅРµРЅРёРµРј', bg='grey20', fg='white', width=200, height=90).pack(pady=10, padx=10)
+        Label(alert, text='введите имя файла \nперед открытием или сохранением', bg='grey20', fg='white', width=200, height=90).pack(pady=10, padx=10)
 
 
     def open_file(name):
